@@ -1,13 +1,19 @@
+# Python 缓存
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
-.env
-.venv
-venv/
+*.py[cod]
+
+# Jupyter
 .ipynb_checkpoints/
-data/raw/
-data/processed/
-models/
-.DS_Store
-Thumbs.db
+
+# 虚拟环境
+venv/
+.venv/
+.venv39/
+env/
+ENV/
+
+# VS Code
+.vscode/
+
+# 防止以后再往项目里扔 Git 安装目录
+Git/

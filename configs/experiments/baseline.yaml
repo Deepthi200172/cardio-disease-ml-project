@@ -1,0 +1,21 @@
+inherits: configs/base.yaml
+experiment_name: baseline
+
+corruption:
+  missing:
+    kind: none
+  noise:
+    kind: none
+
+imputation:
+  name: simple
+  strategy: median
+  add_indicator: false
+
+models:
+  - name: logreg
+  - name: knn
+  - name: dt
+  - name: rf
+  - name: svm
+  - name: mlp

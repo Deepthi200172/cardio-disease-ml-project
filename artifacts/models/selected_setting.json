@@ -1,0 +1,23 @@
+{
+  "setting_id": "018f5f0b80",
+  "source_results": "artifacts/results/missing_noise_grid.csv",
+  "config_path": "configs/experiments/missing_noise_grid.yaml",
+  "model": "mlp",
+  "imputation": {
+    "add_indicator": true,
+    "name": "simple",
+    "strategy": "median"
+  },
+  "corruption_overrides": {
+    "missing": {
+      "kind": "mcar",
+      "rate": 0.4
+    },
+    "noise": {
+      "kind": "gaussian",
+      "sigma": 2.0
+    }
+  },
+  "seed": 0,
+  "notes": "Auto-generated from missing_noise_grid.csv for single-model SHAP. Train clean, test corrupted."
+}

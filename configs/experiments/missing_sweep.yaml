@@ -1,0 +1,31 @@
+inherits: configs/base.yaml
+experiment_name: missing_sweep
+
+corruption:
+  missing:
+    kind: mcar # Missing Completely At Random
+    cols: [ap_hi, ap_lo, cholesterol, weight, height]
+    rates: [0.0, 0.1, 0.2, 0.3, 0.4]
+  noise:
+    kind: none
+
+imputations:
+  - name: simple
+    strategy: median
+    add_indicator: false
+  - name: simple
+    strategy: median
+    add_indicator: true
+  - name: knn
+    n_neighbors: 7
+  - name: iterative
+    max_iter: 15
+    random_state: 0
+
+models:
+  - name: logreg
+  - name: knn
+  - name: dt
+  - name: rf
+  - name: svm
+  - name: mlp
