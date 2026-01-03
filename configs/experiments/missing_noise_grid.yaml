@@ -1,0 +1,31 @@
+inherits: configs/base.yaml
+experiment_name: missing_noise_grid
+
+corruption:
+  missing:
+    kind: mcar
+    cols: [ap_hi, ap_lo, cholesterol]
+    rates: [0.0, 0.2, 0.4]
+  noise:
+    kind: gaussian
+    cols: [ap_hi, ap_lo, cholesterol]
+    sigmas: [0.0, 2.0]
+    clip:
+      ap_hi: [50, 260]
+      ap_lo: [30, 200]
+
+imputations:
+  - name: simple
+    strategy: median
+    add_indicator: false
+  - name: simple
+    strategy: median
+    add_indicator: true
+
+models:
+  - name: logreg
+  - name: knn
+  - name: dt
+  - name: rf
+  - name: svm
+  - name: mlp

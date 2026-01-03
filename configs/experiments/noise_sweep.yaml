@@ -1,0 +1,26 @@
+inherits: configs/base.yaml
+experiment_name: noise_sweep
+
+corruption:
+  missing:
+    kind: none
+  noise:
+    kind: gaussian
+    cols: [ap_hi, ap_lo, cholesterol, weight, height]
+    sigmas: [0.0, 1.0, 2.0, 4.0] # noise intensity sweep
+    clip:
+      ap_hi: [50, 260]
+      ap_lo: [30, 200]
+
+imputation:
+  name: simple
+  strategy: median
+  add_indicator: false
+
+models:
+  - name: logreg
+  - name: knn
+  - name: dt
+  - name: rf
+  - name: svm
+  - name: mlp
